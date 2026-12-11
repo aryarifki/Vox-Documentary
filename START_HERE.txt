@@ -1,0 +1,45 @@
+HISTORY DOC v2 — Cinematic Historical Documentary Skill for Claude Code
+=======================================================================
+
+WHAT IS NEW
+- Realistic, cinematic HISTORY visuals — not Vox-style flat vector graphics.
+- No added text/captions/labels/subtitles in the final video, by default.
+- Every still gets moving camera animation (push, pan, drift, pull, rise).
+- Optional actual image-to-video movement via scene-aligned video clips.
+- One new visual every ~4–5 seconds, but obey the NARRATOR'S actual words.
+- Better suspense hook, factual historical explanation, continuity and audio QC.
+- All bundled original sound/music/SFX content is retained.
+
+HINDI / HINGLISH SETUP
+1. ZIP ko unzip karo aur extracted folder Claude Code mein kholo.
+2. Wahan likho: start
+3. Claude naya skill globally install karega (purana vox-doc folder update hoga,
+   tumhari .env, custom sounds aur project files delete NAHI hongi).
+4. Google Flow Connector agar installed nahi hai, extension ke apne setup
+   prompt se pehle setup karo. Koi API key chat mein mat bhejna.
+5. Ab likho: history doc start — Topic: [history topic], Length: 5 minutes,
+   Language: Hindi, Ratio: 16:9
+6. Naye versions mein 'history doc continue' ya 'vox doc continue' kaam karega.
+
+IMPORTANT: 'No text' means editor auto-overlays never appear. If an image model
+itself draws random words on a wall, document, flag etc., Claude must check and
+regenerate that source image. No prompt can guarantee that a generator NEVER
+makes unwanted lettering.
+
+RENDERER COMMANDS (run INSIDE your project folder)
+python <skill>/scripts/history_beats.py
+# Fill BEATS.tsv image_prompt/era/location/source for each beat.
+python <skill>/scripts/history_images.py --check
+python <skill>/scripts/history_images.py
+python <skill>/scripts/history_render.py validate
+python <skill>/scripts/history_render.py all
+python <skill>/scripts/history_qc.py
+
+Add a true moving clip at the corresponding BEATS.tsv video column, e.g.
+history/videos/003.mp4; leave it blank to use the still image with camera motion.
+The true-motion video must last as long as its matching voice beat.
+
+Legacy flat Vox examples are kept in skills/vox-doc/example/ and archived
+legacy instructions are kept for backwards compatibility, not used by default.
+
+Full production guide: skills/vox-doc/SKILL.md and PLAYBOOK.md
